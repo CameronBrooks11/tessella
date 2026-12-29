@@ -31,12 +31,10 @@ filtered_centers = filter_center_points(unfiltered_centers, filter_points);
 echo("Filtered Centers:", filtered_centers);
 
 // Use the filtered centers if filtering is enabled
-centers = filter ? filtered_centers : centers;
+centers = filter ? filtered_centers : unfiltered_centers;
 
 // Generate vertices for the hexagons
-vertices =
-    filter ? hexagons_vertices(radius=rad - space, centers=filtered_centers, angular_offset=30)
-    : hexagons_vertices(radius=rad - space, centers=centers, angular_offset=30);
+vertices = hexagons_vertices(radius=rad - space, centers=centers, angular_offset=30);
 
 // Render the hexagons
 generic_poly(

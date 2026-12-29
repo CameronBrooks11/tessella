@@ -22,6 +22,8 @@ parameters in the browser. On GitHub the embeds show as `include` lines.
 
 ## Hexagons
 
+Set `filter = false` to show all 61 hexagons in the radial layout or all 30 in the rectangular grid.
+
 ### Radial
 
 [`examples/hexagons/hexagons_radial_tess_example.scad`](https://github.com/CameronBrooks11/tessella/blob/main/examples/hexagons/hexagons_radial_tess_example.scad)
@@ -107,9 +109,3 @@ openscad examples/hexagons/hexagons_radial_tess_example.scad \
   -o hexagons_radial.png --imgsize=800,600 \
   --camera=0,0,0,0,0,0,0 --projection=o --viewall --autocenter
 ```
-
-## Known issues
-
-- In the two hexagon examples, setting `filter = false` does not show the unfiltered pattern. The line
-  `centers = filter ? filtered_centers : centers;` refers to itself, so `centers` is undefined and OpenSCAD warns
-  `Ignoring unknown variable "centers"`. The other examples use `unfiltered_centers` there and work either way.
