@@ -16,6 +16,22 @@ test:
             failed=1
         fi
     done
+
+    # With filtering off, each tile must have an outline and a centre label (#11).
+    check_unfiltered() {
+        local f="examples/hexagons/hexagons_${1}_tess_example.scad" expected=$2 out
+        if out=$(openscad --hardwarnings -D filter=false --export-format csg -o - "$f" 2>&1) &&
+            ! grep -qE '^(WARNING|ERROR)' <<<"$out" &&
+            [[ $(grep -c 'polygon(' <<<"$out") -eq $expected && $(grep -c 'text(' <<<"$out") -eq $expected ]]; then
+            echo "ok   $f (filter=false)"
+        else
+            echo "FAIL $f (filter=false): expected $expected polygons and labels"
+            grep -E '^(WARNING|ERROR|TRACE)' <<<"$out" | sed 's/^/     /'
+            failed=1
+        fi
+    }
+    check_unfiltered radial 61
+    check_unfiltered rect 30
     exit $failed
 
 # Everything CI runs, bar the tests

@@ -34,10 +34,10 @@ filtered_centers = filter_center_points(unfiltered_centers, filter_points);
 echo("Filtered Centers Grid:", filtered_centers);
 
 // Use the filtered centers if filtering is enabled
-centers = filter ? filtered_centers : centers;
+centers = filter ? filtered_centers : unfiltered_centers;
 
 // Generate vertices for the hexagons
-vertices = hexagons_vertices(radius=rad - space, centers=filtered_centers, angular_offset=30);
+vertices = hexagons_vertices(radius=rad - space, centers=centers, angular_offset=30);
 
 // Render the hexagons using the generic_poly module
 generic_poly(
@@ -60,4 +60,4 @@ generic_poly(
 
 // Render points for debugging and visualization of the center points and their filtering
 translate([0, 0, extHeight])
-    print_points(filtered_centers, text_size=1, color="Black", pointD=0.5, point_color="Red", fn=12);
+    print_points(centers, text_size=1, color="Black", pointD=0.5, point_color="Red", fn=12);
